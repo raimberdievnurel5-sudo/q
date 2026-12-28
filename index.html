@@ -1,0 +1,356 @@
+
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>NOVA PLATFORM | NOVA GO & CARZONE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#" onclick="showPage('home');return false">
+    <span class="logo-icon">N</span> NOVA <span>PLATFORM</span>
+  </a>
+
+  <button id="menuBtn" class="menu-btn" aria-label="Меню">☰</button>
+
+  <nav class="nav" id="mainNav">
+    <button onclick="showPage('home')">Башкы бет</button>
+    <button onclick="showPage('go')">🚕 NOVA GO</button>
+    <button onclick="showPage('cars')">🚘 CARZONE</button>
+    <button onclick="showPage('shop')">🛒 Дүкөн</button>
+    <button onclick="showPage('orders')">Заказдар</button>
+    
+<div class="language-picker">
+  🌍
+  <select id="siteLanguage">
+    <option value="ky">🇰🇬 Кыргызча</option>
+    <option value="ru">🇷🇺 Русский</option>
+    <option value="en">🇬🇧 English</option>
+    <option value="tr">🇹🇷 Türkçe</option>
+    <option value="zh">🇨🇳 中文</option>
+  </select>
+</div>
+
+
+  <div class="header-actions">
+    <button id="themeBtn" class="icon-btn" aria-label="Тема">🌙</button>
+    <button id="profileBtn" class="profile-btn">👤 Аккаунт</button>
+  </div>
+</header>
+
+<main>
+
+
+
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">БИР ПЛАТФОРМА — КӨП МҮМКҮНЧҮЛҮК</span>
+      <h1>Келечекке кадам<br><span>NOVA PLATFORM</span></h1>
+      <p>Такси, жеткирүү, соода жана автоунаа дүйнөсү бир жерде.</p>
+      <div class="hero-buttons">
+        <button class="primary-btn" onclick="showPage('go')">NOVA GO баштоо →</button>
+        <button class="secondary-btn" onclick="showPage('cars')">Машиналарды көрүү</button>
+      </div>
+    </div>
+    <div class="hero-art">🚀</div>
+  </div>
+
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">КЫЗМАТТАР</span>
+      <h2>Эмне керек?</h2>
+    </div>
+  </div>
+
+  <div class="service-grid">
+    <article class="service-card" onclick="showPage('go')">
+      <div class="service-icon">🚕</div>
+      <h3>NOVA GO</h3>
+      <p>Такси жана шаар ичинде жеткирүү.</p>
+      <span>Кызматка өтүү →</span>
+    </article>
+
+    <article class="service-card" onclick="showPage('cars')">
+      <div class="service-icon">🚘</div>
+      <h3>CARZONE</h3>
+      <p>Автоунааларды көрүү жана сатып алуу.</p>
+      <span>Автоунааларды көрүү →</span>
+    </article>
+
+    <article class="service-card" onclick="showPage('shop')">
+      <div class="service-icon">🛍️</div>
+      <h3>NOVA SHOP</h3>
+      <p>Товарларга заказ берүү.</p>
+      <span>Дүкөнгө өтүү →</span>
+    </article>
+  </div>
+
+  <div class="promo-banner">
+    <div>
+      <span class="eyebrow">NOVA ECOSYSTEM</span>
+      <h2>Баары бир жерде.</h2>
+      <p>Күнүмдүк керектүү кызматтарды оңой колдон.</p>
+    </div>
+    <span class="promo-icon">✨</span>
+  </div>
+</section>
+
+<!-- NOVA GO -->
+<section id="go" class="page">
+  <div class="page-heading">
+    <span class="eyebrow">NOVA SERVICES</span>
+    <h1>🚕 NOVA GO</h1>
+    <p>Такси чакыр же жеткирүүгө заказ бер.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="taxiPanel">🚕 Такси</button>
+    <button class="tab-btn" data-tab="deliveryPanel">📦 Жеткирүү</button>
+  </div>
+
+  <div id="taxiPanel" class="panel">
+    <div class="form-card">
+      <h2>Такси чакыруу</h2>
+      <p>Жөнөп кетүү жана бара турган даректи жаз.</p>
+
+      <form id="taxiForm">
+        <label>Кайдан?</label>
+        <input id="taxiFrom" placeholder="Мисалы: Бишкек, борбор" required>
+
+        <label>Каякка?</label>
+        <input id="taxiTo" placeholder="Бара турган дарек" required>
+
+        <button type="button" id="locationBtn" class="secondary-btn full">
+          📍 Учурдагы жайгашкан жеримди аныктоо
+        </button>
+        <p id="locationStatus" class="small-text"></p>
+
+        <div id="taxiMap" class="map-box">
+          <span>📍 Карта жайгашкан жериңди аныктагандан кийин көрсөтүлөт.</span>
+        </div>
+        <a id="openMapLink" class="text-link" href="#" target="_blank" rel="noopener">Картаны ачуу</a>
+
+        <label>Телефон номери</label>
+        <input id="taxiPhone" type="tel" placeholder="0500 000 000" required>
+
+        <label>Унаанын классы</label>
+        <select id="taxiClass">
+          <option>Эконом</option>
+          <option>Комфорт</option>
+          <option>Бизнес</option>
+        </select>
+
+        <button class="primary-btn full" type="submit">Такси заказ кылуу →</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="deliveryPanel" class="panel hidden">
+    <div class="form-card">
+      <h2>Жеткирүү кызматы</h2>
+      <form id="deliveryForm">
+        <label>Алып кетүү дареги</label>
+        <input id="deliveryFrom" placeholder="Кайдан алып кетебиз?" required>
+
+        <label>Жеткирүү дареги</label>
+        <input id="deliveryTo" placeholder="Каякка жеткиребиз?" required>
+
+        <label>Жүктүн түрү</label>
+        <select id="packageType">
+          <option>Документ</option>
+          <option>Тамак-аш</option>
+          <option>Кийим</option>
+          <option>Башка товар</option>
+        </select>
+
+        <label>Алуучунун аты</label>
+        <input id="receiverName" placeholder="Аты-жөнү" required>
+
+        <label>Алуучунун телефону</label>
+        <input id="receiverPhone" type="tel" placeholder="0500 000 000" required>
+
+        <button class="primary-btn full" type="submit">Жеткирүүгө заказ берүү →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CARZONE -->
+<section id="cars" class="page">
+  <div class="page-heading">
+    <span class="eyebrow">NOVA AUTOMOTIVE</span>
+    <h1>🚘 CARZONE</h1>
+    <p>Өзүңө ылайыктуу автоунааны тап.</p>
+  </div>
+
+  <div class="car-toolbar">
+    <input id="carSearch" placeholder="🔍 Машина издөө...">
+    <select id="brandFilter">
+      <option value="all">Бардык маркалар</option>
+      <option>BYD</option>
+      <option>Toyota</option>
+      <option>BMW</option>
+      <option>Mercedes</option>
+      <option>Hyundai</option>
+      <option>GAC</option>
+    </select>
+    <select id="priceFilter">
+      <option value="all">Бардык баалар</option>
+      <option value="20000">20 000$ чейин</option>
+      <option value="30000">30 000$ чейин</option>
+      <option value="40000">40 000$ чейин</option>
+      <option value="50000">50 000$ чейин</option>
+    </select>
+    <button id="favoritesFilter" class="secondary-btn">♡ Тандалгандар</button>
+  </div>
+
+  <div class="car-summary">
+    <span>Автоунаалар: <b id="carCount">0</b></span>
+    <span>Тандалгандар: <b id="favoriteCount">0</b></span>
+  </div>
+
+  <div id="carsGrid" class="cars-grid"></div>
+
+  <div class="form-card add-car-card">
+    <h2>➕ Машина кошуу</h2>
+    <form id="addCarForm">
+      <label>Машинанын маркасы жана модели</label>
+      <input id="newCarName" placeholder="Мисалы: Toyota Camry" required>
+      <label>Баасы ($)</label>
+      <input id="newCarPrice" type="number" min="1" required>
+      <label>Жылы</label>
+      <input id="newCarYear" type="number" min="1980" max="2035" required>
+      <label>Сүрөттүн шилтемеси</label>
+      <input id="newCarImage" type="url" placeholder="https://...">
+      <button class="primary-btn" type="submit">Машинаны кошуу</button>
+    </form>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="page">
+  <div class="page-heading">
+    <span class="eyebrow">NOVA MARKET</span>
+    <h1>🛒 NOVA SHOP</h1>
+    <p>Керектүү товарларыңа заказ бер.</p>
+  </div>
+
+  <div class="shop-grid">
+    <article class="product-card">
+      <div class="product-picture">🥛</div>
+      <h3>Сүт</h3>
+      <p>1 литр</p>
+      <strong>90 сом</strong>
+      <button class="primary-btn full product-order" data-product="Сүт">Заказ берүү</button>
+    </article>
+    <article class="product-card">
+      <div class="product-picture">🍞</div>
+      <h3>Нан</h3>
+      <p>1 даана</p>
+      <strong>35 сом</strong>
+      <button class="primary-btn full product-order" data-product="Нан">Заказ берүү</button>
+    </article>
+    <article class="product-card">
+      <div class="product-picture">🥚</div>
+      <h3>Жумуртка</h3>
+      <p>10 даана</p>
+      <strong>130 сом</strong>
+      <button class="primary-btn full product-order" data-product="Жумуртка">Заказ берүү</button>
+    </article>
+    <article class="product-card">
+      <div class="product-picture">🍎</div>
+      <h3>Алма</h3>
+      <p>1 кг</p>
+      <strong>100 сом</strong>
+      <button class="primary-btn full product-order" data-product="Алма">Заказ берүү</button>
+    </article>
+  </div>
+
+  <div class="form-card">
+    <h2>Товарга заказ берүү</h2>
+    <form id="shoppingForm">
+      <label>Товардын аты</label>
+      <input id="productName" placeholder="Товардын атын жаз" required>
+      <label>Саны</label>
+      <input id="productQuantity" type="number" min="1" value="1" required>
+      <label>Дүкөндүн аты</label>
+      <input id="shopName" value="NOVA SHOP" required>
+      <label>Жеткирүү дареги</label>
+      <input id="shoppingAddress" placeholder="Дарегиң" required>
+      <label>Телефон</label>
+      <input id="shoppingPhone" type="tel" placeholder="0500 000 000" required>
+      <label>Кошумча маалымат</label>
+      <textarea id="shoppingNote" placeholder="Каалооң болсо жаз..."></textarea>
+      <button class="primary-btn full" type="submit">Заказды жөнөтүү →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ORDERS -->
+<section id="orders" class="page">
+  <div class="page-heading">
+    <span class="eyebrow">MY NOVA</span>
+    <h1>📋 Менин заказдарым</h1>
+    <p>Бул браузерде сакталган заказдарың.</p>
+  </div>
+  <div id="ordersList" class="orders-list">
+    <p class="empty-state">Азырынча заказ жок.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- CAR DETAILS MODAL -->
+<div id="carModal" class="modal hidden">
+  <div class="modal-content">
+    <button class="modal-close" data-close="carModal">✕</button>
+    <div id="carDetails"></div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div id="profileModal" class="modal hidden">
+  
+<form id="profileForm">
+  <label>G-email</label>
+  <input id="userEmail" type="email" placeholder="Email" required>
+
+  <label>Пароль</label>
+  <input id="userPassword" type="password"
+         placeholder="Пароль" required>
+
+  <label>Атың</label>
+  <input id="userName" type="text" placeholder="Атың" required>
+
+  <label>Телефон</label>
+  <input id="userPhone" type="tel" placeholder="Телефон" required>
+
+  <button type="submit" class="primary-btn full">
+    Маалыматты сактоо
+  </button>
+
+  <p id="profileMessage"></p>
+</form>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<footer class="footer">
+  <div class="logo">NOVA <span>PLATFORM</span></div>
+  <p>© 2026 NOVA PLATFORM. Бардык укуктар корголгон.</p>
+  <p>NOVA GO · CARZONE · NOVA SHOP</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>
